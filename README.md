@@ -15,6 +15,8 @@ RuStore Pay для приложения: плагин сборки, типы о�
 
 ## Что внутри
 
+Для игровых проверок есть [сбор кадров Playwright](tools/playtest/README.md). Он запускается локально из исходников набора и не меняет приложение или CI.
+
 | Что | Вид | Заменяет в играх |
 |---|---|---|
 | [`.github/workflows/rustore.yml`](.github/workflows/rustore.yml) | переиспользуемый workflow | `.github/workflows/rustore.yml` целиком |
