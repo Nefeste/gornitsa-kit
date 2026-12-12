@@ -239,3 +239,26 @@ if (!r.ok && !r.cancelled) show(r.reason, r.detail);
 | `actions/android-*` | шаги `android.yml` «Вотчины», «Нард», «Сказов», «Анамнеза», «Узоров» |
 | `rustore-pay/plugin.cjs` | `Nefeste/nardy: plugins/with-rustore.js @ 08bdc90` — настройки игр стали параметрами; maven только для `ru.rustore` — из «Сказов» |
 | `rustore-pay/index.*`, `rules.*` | `Nefeste/nardy: src/money/rustore.ts`, `src/money/rustoreRules.ts @ 08bdc90` — общая часть |
+
+## Проверка мобильного стека
+
+Действие `actions/mobile-stack` для игр на Expo SDK 57. После выпуска с этим действием
+вставить в существующее задание проверок PR после checkout и Node 22, перед `npm ci`.
+Сохранить условия шага установки, если задание пропускает документацию.
+
+```yaml
+- uses: Nefeste/gornitsa-kit/actions/mobile-stack@v1
+```
+
+До обновления тега для проверки можно указать SHA коммита набора. Пакет приложения
+`@gornitsa/kit` при этом обновлять не нужно. Для запуска из каталога набора без установки пакетов
+
+```bash
+node actions/mobile-stack/check.mjs ../game-a ../game-b
+```
+
+Без аргумента проверяется текущая папка. Скрипт читает только package.json и package-lock.json,
+проверяет прямые зависимости и версии из lock. Все ошибки перечисляются за один запуск.
+Проверка дополняет npm ci. Она не анализирует импорты и не измеряет кадры. Для ПК и стендов
+используйте их собственные проверки. При переходе на следующий SDK сохраняйте профиль SDK 57
+для старых пользователей действия. Основание — [устав](https://github.com/Nefeste/gornitsa/blob/main/docs/05-rules.md#код).

@@ -1,0 +1,7 @@
+name: Мобильный стек Горницы
+description: Сверяет прямые зависимости игры с профилем SDK 57 до npm ci
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: node "$GITHUB_ACTION_PATH/check.mjs"
